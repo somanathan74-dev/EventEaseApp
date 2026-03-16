@@ -1,0 +1,45 @@
+﻿@page "/register"
+@using EventEaseApp.Models
+
+<h2 class="text-center text-success mb-4">Register for an Event ✨</h2>
+
+<p class="text-center text-muted">
+    Fill out the form below to secure your spot. We’ll send a confirmation to your email.
+</p>
+
+<EditForm Model="@registration" OnValidSubmit="HandleValidSubmit" class="card shadow-lg p-4">
+    <DataAnnotationsValidator />
+    <ValidationSummary class="text-danger" />
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Full Name</label>
+        <InputText class="form-control" @bind-Value="registration.FullName" placeholder="Enter your full name" />
+        <ValidationMessage For="@(() => registration.FullName)" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-bold">Email Address</label>
+        <InputText class="form-control" @bind-Value="registration.Email" placeholder="Enter your email" />
+        <ValidationMessage For="@(() => registration.Email)" />
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Submit Registration</button>
+</EditForm>
+
+@if (!string.IsNullOrEmpty(successMessage))
+{
+    <div class="alert alert-success mt-3 text-center">
+        🎉 @successMessage
+    </div>
+}
+
+@code {
+    private Registration registration = new();
+    private string successMessage = string.Empty;
+
+    private void HandleValidSubmit()
+    {
+        successMessage = $"Thank you {registration.FullName}, your registration has been received!";
+        registration = new(); // reset form
+    }
+}

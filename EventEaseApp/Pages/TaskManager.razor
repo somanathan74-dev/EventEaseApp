@@ -1,0 +1,41 @@
+@page "/tasks"
+@using EventEaseApp.Models
+@inject EventEaseApp.Services.TaskService TaskService
+
+<h3 class="mb-3 text-success">Task Manager</h3>
+
+<div class="input-group mb-3">
+    <input class="form-control" @bind="newTaskTitle" placeholder="Enter new task" />
+    <button class="btn btn-primary" @onclick="AddTask">Add Task</button>
+</div>
+
+<ul class="list-group">
+@foreach (var task in TaskService.GetTasks())
+{
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <input type="checkbox" checked="@task.IsCompleted" @onclick="() => ToggleTask(task.Id)" />
+            <span class="ms-2 @(task.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                @task.Title
+            </span>
+        </div>
+        <button class="btn btn-sm btn-danger" @onclick="() => DeleteTask(task.Id)">Delete</button>
+    </li>
+}
+</ul>
+
+@code {
+    private string newTaskTitle = string.Empty;
+
+    private void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(newTaskTitle))
+        {
+            TaskService.AddTask(newTaskTitle);
+            newTaskTitle = string.Empty;
+        }
+    }
+
+    private void ToggleTask(int id) => TaskService.ToggleTask(id);
+    private void DeleteTask(int id) => TaskService.DeleteTask(id);
+}
